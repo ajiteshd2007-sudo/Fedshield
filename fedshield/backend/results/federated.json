@@ -1,0 +1,296 @@
+{
+  "accuracy": 0.9992,
+  "precision_macro": 0.9994,
+  "recall_macro": 0.999,
+  "f1_macro": 0.9992,
+  "confusion_matrix": [
+    [
+      2533,
+      0
+    ],
+    [
+      3,
+      1464
+    ]
+  ],
+  "class_names": [
+    "NORMAL",
+    "ATTACK"
+  ],
+  "per_class": {
+    "NORMAL": {
+      "precision": 0.9988,
+      "recall": 1.0,
+      "f1": 0.9994,
+      "false_positive_rate": 0.002,
+      "false_negative_rate": 0.0,
+      "support": 2533
+    },
+    "ATTACK": {
+      "precision": 1.0,
+      "recall": 0.998,
+      "f1": 0.999,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.002,
+      "support": 1467
+    }
+  },
+  "rounds": 8,
+  "clients": [
+    "client_1",
+    "client_2",
+    "client_3",
+    "client_4",
+    "client_5"
+  ],
+  "round_history": [
+    {
+      "round": 1,
+      "global_accuracy": 0.95,
+      "per_client": [
+        {
+          "client_id": "client_1",
+          "accuracy": 0.9337,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_4",
+          "accuracy": 0.9875,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_3",
+          "accuracy": 0.9937,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_2",
+          "accuracy": 0.955,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_5",
+          "accuracy": 0.88,
+          "n_samples": 800
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "global_accuracy": 0.9777,
+      "per_client": [
+        {
+          "client_id": "client_3",
+          "accuracy": 0.9987,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_1",
+          "accuracy": 0.9575,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_4",
+          "accuracy": 0.9937,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_5",
+          "accuracy": 0.9762,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_2",
+          "accuracy": 0.9625,
+          "n_samples": 800
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "global_accuracy": 0.9975,
+      "per_client": [
+        {
+          "client_id": "client_4",
+          "accuracy": 0.9975,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_2",
+          "accuracy": 0.9975,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_1",
+          "accuracy": 0.9975,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_3",
+          "accuracy": 1.0,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_5",
+          "accuracy": 0.995,
+          "n_samples": 800
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "global_accuracy": 0.998,
+      "per_client": [
+        {
+          "client_id": "client_4",
+          "accuracy": 0.9987,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_2",
+          "accuracy": 0.9987,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_5",
+          "accuracy": 0.9925,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_1",
+          "accuracy": 1.0,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_3",
+          "accuracy": 1.0,
+          "n_samples": 800
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "global_accuracy": 0.9982,
+      "per_client": [
+        {
+          "client_id": "client_1",
+          "accuracy": 1.0,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_2",
+          "accuracy": 0.9987,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_4",
+          "accuracy": 0.9987,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_3",
+          "accuracy": 1.0,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_5",
+          "accuracy": 0.9937,
+          "n_samples": 800
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "global_accuracy": 0.9987,
+      "per_client": [
+        {
+          "client_id": "client_4",
+          "accuracy": 0.9987,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_2",
+          "accuracy": 1.0,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_1",
+          "accuracy": 1.0,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_3",
+          "accuracy": 1.0,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_5",
+          "accuracy": 0.995,
+          "n_samples": 800
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "global_accuracy": 0.9977,
+      "per_client": [
+        {
+          "client_id": "client_1",
+          "accuracy": 1.0,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_2",
+          "accuracy": 0.9975,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_3",
+          "accuracy": 1.0,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_4",
+          "accuracy": 0.9987,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_5",
+          "accuracy": 0.9925,
+          "n_samples": 800
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "global_accuracy": 0.9992,
+      "per_client": [
+        {
+          "client_id": "client_1",
+          "accuracy": 1.0,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_5",
+          "accuracy": 0.9962,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_2",
+          "accuracy": 1.0,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_4",
+          "accuracy": 1.0,
+          "n_samples": 800
+        },
+        {
+          "client_id": "client_3",
+          "accuracy": 1.0,
+          "n_samples": 800
+        }
+      ]
+    }
+  ]
+}

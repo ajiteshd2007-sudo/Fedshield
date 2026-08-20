@@ -1,0 +1,53 @@
+// Representative flow-feature samples (schema matches backend/data FEATURES)
+// for the live prediction tester, so judges can try the model without
+// preparing their own CSV first.
+export const PRESETS = {
+  "Normal browsing": {
+    "Flow Duration": 9400, "Total Fwd Packets": 13, "Total Bwd Packets": 11,
+    "Total Length of Fwd Packets": 3900, "Total Length of Bwd Packets": 3080,
+    "Fwd Packet Length Mean": 300, "Bwd Packet Length Mean": 280,
+    "Flow Bytes/s": 5000, "Flow Packets/s": 20,
+    "Flow IAT Mean": 500, "Flow IAT Std": 200,
+    "Fwd IAT Mean": 500, "Bwd IAT Mean": 500,
+    "Fwd PSH Flags": 1, "SYN Flag Count": 1, "ACK Flag Count": 6, "RST Flag Count": 0,
+    "Down/Up Ratio": 1.0, "Average Packet Size": 290,
+    "Subflow Fwd Packets": 12, "Subflow Bwd Packets": 10,
+    "Active Mean": 200, "Idle Mean": 400,
+  },
+  "DoS flood": {
+    "Flow Duration": 400, "Total Fwd Packets": 320, "Total Bwd Packets": 4,
+    "Total Length of Fwd Packets": 19200, "Total Length of Bwd Packets": 160,
+    "Fwd Packet Length Mean": 60, "Bwd Packet Length Mean": 40,
+    "Flow Bytes/s": 90000, "Flow Packets/s": 800,
+    "Flow IAT Mean": 5, "Flow IAT Std": 3,
+    "Fwd IAT Mean": 5, "Bwd IAT Mean": 5,
+    "Fwd PSH Flags": 0, "SYN Flag Count": 30, "ACK Flag Count": 2, "RST Flag Count": 5,
+    "Down/Up Ratio": 0.1, "Average Packet Size": 50,
+    "Subflow Fwd Packets": 300, "Subflow Bwd Packets": 3,
+    "Active Mean": 200, "Idle Mean": 400,
+  },
+  "Port scan": {
+    "Flow Duration": 20, "Total Fwd Packets": 2, "Total Bwd Packets": 1,
+    "Total Length of Fwd Packets": 80, "Total Length of Bwd Packets": 0,
+    "Fwd Packet Length Mean": 40, "Bwd Packet Length Mean": 0,
+    "Flow Bytes/s": 500, "Flow Packets/s": 150,
+    "Flow IAT Mean": 10, "Flow IAT Std": 5,
+    "Fwd IAT Mean": 10, "Bwd IAT Mean": 10,
+    "Fwd PSH Flags": 0, "SYN Flag Count": 1, "ACK Flag Count": 0, "RST Flag Count": 4,
+    "Down/Up Ratio": 0.05, "Average Packet Size": 20,
+    "Subflow Fwd Packets": 2, "Subflow Bwd Packets": 1,
+    "Active Mean": 200, "Idle Mean": 400,
+  },
+  "Brute force login": {
+    "Flow Duration": 3000, "Total Fwd Packets": 26, "Total Bwd Packets": 26,
+    "Total Length of Fwd Packets": 2340, "Total Length of Bwd Packets": 2210,
+    "Fwd Packet Length Mean": 90, "Bwd Packet Length Mean": 85,
+    "Flow Bytes/s": 3000, "Flow Packets/s": 60,
+    "Flow IAT Mean": 150, "Flow IAT Std": 80,
+    "Fwd IAT Mean": 150, "Bwd IAT Mean": 150,
+    "Fwd PSH Flags": 3, "SYN Flag Count": 2, "ACK Flag Count": 20, "RST Flag Count": 1,
+    "Down/Up Ratio": 1.0, "Average Packet Size": 87,
+    "Subflow Fwd Packets": 25, "Subflow Bwd Packets": 25,
+    "Active Mean": 200, "Idle Mean": 400,
+  },
+};

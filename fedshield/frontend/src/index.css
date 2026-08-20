@@ -1,0 +1,167 @@
+:root {
+  /* ── Neo-Brutalism Palette ── */
+  --void: #E8E4DC;
+  --panel: #FFFFFF;
+  --panel-raised: #F5F3EF;
+  --panel-hover: #FAF9F7;
+  --hairline: #1A1A1A;
+  --hairline-bright: #000000;
+
+  --text: #1A1A1A;
+  --text-dim: #4A4A4A;
+  --text-faint: #7A7A7A;
+
+  --cyan: #3B82F6;
+  --cyan-dim: rgba(59, 130, 246, 0.12);
+  --cyan-glow: rgba(59, 130, 246, 0.2);
+
+  --safe: #22C55E;
+  --safe-dim: rgba(34, 197, 94, 0.14);
+
+  --warn: #FACC15;
+  --warn-dim: rgba(250, 204, 21, 0.18);
+
+  --danger: #EF4444;
+  --danger-dim: rgba(239, 68, 68, 0.14);
+
+  --accent-pink: #EC4899;
+  --accent-orange: #F97316;
+  --accent-violet: #8B5CF6;
+
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --sans: 'Inter', system-ui, sans-serif;
+  --title: 'Outfit', 'Inter', sans-serif;
+
+  --brutal-shadow: 4px 4px 0px #1A1A1A;
+  --brutal-border: 2.5px solid #1A1A1A;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--void);
+  color: var(--text);
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+body {
+  background-image: none;
+  background-attachment: fixed;
+}
+
+/* No grid lines for neo-brutalism */
+body::before {
+  display: none;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--title);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+p { margin: 0; }
+
+::selection {
+  background: var(--warn);
+  color: #1A1A1A;
+}
+
+/* ── Brutal Scrollbars ──────────────────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1A1A1A var(--void);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--void);
+  border-left: 2px solid #1A1A1A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1A1A1A;
+  border-radius: 0px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyan);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--accent-pink);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--void);
+}
+
+.mono { font-family: var(--mono); }
+
+button {
+  font-family: var(--sans);
+  cursor: pointer;
+  background: none;
+  border: none;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 0px;
+  border: var(--brutal-border);
+  backdrop-filter: none;
+  box-shadow: 2px 2px 0px #1A1A1A;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+@keyframes pulse-node {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+.live-flow-row:hover {
+  background: var(--warn-dim) !important;
+}
+
+/* Neo-Brutalism panel styling */
+.glass-panel {
+  background: var(--panel);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: var(--brutal-border);
+  border-radius: 0px;
+  box-shadow: var(--brutal-shadow);
+}

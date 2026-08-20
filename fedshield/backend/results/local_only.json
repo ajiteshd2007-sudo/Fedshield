@@ -1,0 +1,198 @@
+{
+  "per_client": {
+    "client_1": {
+      "accuracy": 0.9988,
+      "precision_macro": 0.999,
+      "recall_macro": 0.9983,
+      "f1_macro": 0.9986,
+      "confusion_matrix": [
+        [
+          510,
+          0
+        ],
+        [
+          1,
+          289
+        ]
+      ],
+      "class_names": [
+        "NORMAL",
+        "ATTACK"
+      ],
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.998,
+          "recall": 1.0,
+          "f1": 0.999,
+          "false_positive_rate": 0.0034,
+          "false_negative_rate": 0.0,
+          "support": 510
+        },
+        "ATTACK": {
+          "precision": 1.0,
+          "recall": 0.9966,
+          "f1": 0.9983,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0034,
+          "support": 290
+        }
+      }
+    },
+    "client_2": {
+      "accuracy": 0.9938,
+      "precision_macro": 0.9942,
+      "recall_macro": 0.993,
+      "f1_macro": 0.9936,
+      "confusion_matrix": [
+        [
+          462,
+          1
+        ],
+        [
+          4,
+          333
+        ]
+      ],
+      "class_names": [
+        "NORMAL",
+        "ATTACK"
+      ],
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.9914,
+          "recall": 0.9978,
+          "f1": 0.9946,
+          "false_positive_rate": 0.0119,
+          "false_negative_rate": 0.0022,
+          "support": 463
+        },
+        "ATTACK": {
+          "precision": 0.997,
+          "recall": 0.9881,
+          "f1": 0.9925,
+          "false_positive_rate": 0.0022,
+          "false_negative_rate": 0.0119,
+          "support": 337
+        }
+      }
+    },
+    "client_3": {
+      "accuracy": 0.995,
+      "precision_macro": 0.9966,
+      "recall_macro": 0.9906,
+      "f1_macro": 0.9936,
+      "confusion_matrix": [
+        [
+          587,
+          0
+        ],
+        [
+          4,
+          209
+        ]
+      ],
+      "class_names": [
+        "NORMAL",
+        "ATTACK"
+      ],
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.9932,
+          "recall": 1.0,
+          "f1": 0.9966,
+          "false_positive_rate": 0.0188,
+          "false_negative_rate": 0.0,
+          "support": 587
+        },
+        "ATTACK": {
+          "precision": 1.0,
+          "recall": 0.9812,
+          "f1": 0.9905,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0188,
+          "support": 213
+        }
+      }
+    },
+    "client_4": {
+      "accuracy": 0.99,
+      "precision_macro": 0.9915,
+      "recall_macro": 0.9881,
+      "f1_macro": 0.9897,
+      "confusion_matrix": [
+        [
+          464,
+          0
+        ],
+        [
+          8,
+          328
+        ]
+      ],
+      "class_names": [
+        "NORMAL",
+        "ATTACK"
+      ],
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.9831,
+          "recall": 1.0,
+          "f1": 0.9915,
+          "false_positive_rate": 0.0238,
+          "false_negative_rate": 0.0,
+          "support": 464
+        },
+        "ATTACK": {
+          "precision": 1.0,
+          "recall": 0.9762,
+          "f1": 0.988,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0238,
+          "support": 336
+        }
+      }
+    },
+    "client_5": {
+      "accuracy": 0.9925,
+      "precision_macro": 0.9926,
+      "recall_macro": 0.9912,
+      "f1_macro": 0.9919,
+      "confusion_matrix": [
+        [
+          507,
+          2
+        ],
+        [
+          4,
+          287
+        ]
+      ],
+      "class_names": [
+        "NORMAL",
+        "ATTACK"
+      ],
+      "per_class": {
+        "NORMAL": {
+          "precision": 0.9922,
+          "recall": 0.9961,
+          "f1": 0.9941,
+          "false_positive_rate": 0.0137,
+          "false_negative_rate": 0.0039,
+          "support": 509
+        },
+        "ATTACK": {
+          "precision": 0.9931,
+          "recall": 0.9863,
+          "f1": 0.9897,
+          "false_positive_rate": 0.0039,
+          "false_negative_rate": 0.0137,
+          "support": 291
+        }
+      }
+    }
+  },
+  "average": {
+    "accuracy": 0.994,
+    "f1_macro": 0.9935
+  }
+}
