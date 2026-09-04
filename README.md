@@ -8,38 +8,109 @@
 
 ---
 
-## 🌐 Live Architecture
+## 👥 Team FedShield
+
+| # | Team Member           |
+| - | --------------------- |
+| 1 | **Ajitesh D**         |
+| 2 | **Kaushik Raaghav B** |
+| 3 | **Adhwaith SS**       |
+| 4 | **Sumyugtha M**       |
+| 5 | **Dharshini S**       |
+| 6 | **Prateeka R**        |
+
+### 🤝 Team Mission
+
+> **Building a privacy-preserving intrusion detection system where organizations can collaboratively learn from network threats without sharing their raw network data.**
+
+---
+
+# 🚀 Project Overview
+
+Traditional intrusion detection systems often require organizations to send network traffic to a centralized server for training.
+
+FedShield takes a different approach.
 
 ```text
-                     ┌──────────────────────────┐
-                     │      FedShield Server     │
-                     │                          │
-                     │   Flower + FedAvg        │
-                     │   Global Model           │
-                     └────────────┬─────────────┘
-                                  │
-                    Model Updates │ Global Weights
-                                  │
-          ┌───────────────────────┼───────────────────────┐
-          │                       │                       │
-          ▼                       ▼                       ▼
-   ┌─────────────┐        ┌─────────────┐        ┌─────────────┐
-   │ Organization│        │ Organization│        │ Organization│
-   │     1       │        │     2       │        │     3       │
-   └──────┬──────┘        └──────┬──────┘        └──────┬──────┘
-          │                       │                       │
-     Local Data              Local Data              Local Data
-          │                       │                       │
-     Local Model              Local Model              Local Model
-          │                       │                       │
-          └───────────────┬───────┴───────────────┬───────┘
-                          │                       │
-                    Organizations 4 & 5
-                          │
-                   Local Training
+Traditional IDS
+
+Organization 1 ──┐
+Organization 2 ──┤
+Organization 3 ──┼──► Central Server
+Organization 4 ──┤       │
+Organization 5 ──┘       ▼
+                     Raw Dataset
 ```
 
-### 🔄 How FedShield Works
+With FedShield:
+
+```text
+FedShield
+
+Organization 1 ──► Local Training ──┐
+Organization 2 ──► Local Training ──┤
+Organization 3 ──► Local Training ──┼──► FedAvg
+Organization 4 ──► Local Training ──┤
+Organization 5 ──► Local Training ──┘
+                                      │
+                                      ▼
+                                Global Model
+```
+
+> 🔐 **Raw network traffic never leaves the organization.**
+
+Only model updates are exchanged.
+
+---
+
+# 🌐 System Architecture
+
+```text
+                         🛡️ FEDSHIELD
+                              │
+                              ▼
+                    ┌───────────────────┐
+                    │   Flower Server   │
+                    │                   │
+                    │      FedAvg       │
+                    │                   │
+                    │   Global Model    │
+                    └─────────┬─────────┘
+                              │
+                    Global Model / Updates
+                              │
+        ┌─────────────────────┼─────────────────────┐
+        │                     │                     │
+        ▼                     ▼                     ▼
+ ┌─────────────┐       ┌─────────────┐       ┌─────────────┐
+ │ Organization│       │ Organization│       │ Organization│
+ │      1      │       │      2      │       │      3      │
+ └──────┬──────┘       └──────┬──────┘       └──────┬──────┘
+        │                     │                     │
+        ▼                     ▼                     ▼
+   Local Data            Local Data            Local Data
+        │                     │                     │
+        ▼                     ▼                     ▼
+ Local Training          Local Training          Local Training
+        │                     │                     │
+        └─────────────────────┼─────────────────────┘
+                              │
+                     Model Weight Updates
+                              │
+                              ▼
+                       ┌─────────────┐
+                       │  FedAvg     │
+                       │ Aggregation │
+                       └──────┬──────┘
+                              │
+                              ▼
+                       Updated Global
+                           Model
+```
+
+---
+
+# 🔄 How FedShield Works
 
 ```text
 Network Traffic
@@ -51,15 +122,16 @@ Network Traffic
 └──────┬──────┘
        │
        ▼
- Local Preprocessing
+Local Preprocessing
        │
        ▼
- Local PyTorch Model
+Local PyTorch Model
        │
        ▼
- Local Training
+Local Training
        │
-       │  Only model updates
+       │
+       │ Only model updates
        ▼
 ┌─────────────────┐
 │   FedAvg Server │
@@ -69,12 +141,23 @@ Network Traffic
    Global Model
          │
          ▼
- Send Global Model
- back to clients
+Send Global Model
+Back to Clients
          │
          ▼
    Next FL Round
 ```
+
+### Federated Learning Steps
+
+1. Each organization keeps its network traffic locally.
+2. The global model is sent to each client.
+3. Each client trains the model using its own local data.
+4. Clients send only model weight updates.
+5. Flower performs FedAvg aggregation.
+6. A new global model is generated.
+7. The updated model is distributed back to clients.
+8. The process repeats for multiple rounds.
 
 ---
 
@@ -82,181 +165,203 @@ Network Traffic
 
 | Feature               | Description                                            |
 | --------------------- | ------------------------------------------------------ |
-| 🔐 Privacy-Preserving | Raw network traffic never leaves the client            |
+| 🔐 Privacy-Preserving | Raw network traffic remains on the client              |
 | 🤝 Federated Learning | Multiple organizations collaboratively train one model |
 | ⚡ FedAvg              | Uses Flower's Federated Averaging strategy             |
 | 🧠 PyTorch IDS        | Lightweight neural network for intrusion detection     |
-| 🌐 FastAPI            | Backend REST API                                       |
-| 📊 React Dashboard    | Interactive monitoring and visualization               |
-| 🏢 Non-IID Data       | Each organization has a different attack distribution  |
-| 📈 Model Comparison   | Local vs Centralized vs Federated training             |
-| 🧪 Live Prediction    | Test network-flow samples through the dashboard        |
-| 📁 Batch Prediction   | Predict multiple flows using CSV upload                |
+| 🌐 FastAPI            | REST API backend                                       |
+| ⚛️ React Dashboard    | Interactive monitoring and visualization               |
+| 🏢 Non-IID Data       | Organizations have different attack distributions      |
+| 📈 Model Comparison   | Local vs Centralized vs Federated                      |
+| 🧪 Live Prediction    | Test network-flow samples                              |
+| 📁 Batch Prediction   | Predict multiple flows through CSV                     |
 
 ---
 
 # 🧠 Machine Learning Model
 
-FedShield uses a lightweight PyTorch neural network:
+FedShield uses a lightweight PyTorch neural network.
 
 ```text
-Input Features
-      │
-      ▼
-┌─────────────┐
-│   Linear    │
-│   64 units  │
-└──────┬──────┘
-       │
-      ReLU
-       │
-       ▼
-┌─────────────┐
-│   Linear    │
-│   32 units  │
-└──────┬──────┘
-       │
-      ReLU
-       │
-       ▼
-┌─────────────┐
-│   Linear    │
-│   16 units  │
-└──────┬──────┘
-       │
-      ReLU
-       │
-       ▼
-┌─────────────┐
-│ Output Layer │
-└─────────────┘
+                    Input Features
+                          │
+                          ▼
+                  ┌──────────────┐
+                  │ Linear Layer │
+                  │   64 units   │
+                  └──────┬───────┘
+                         │
+                        ReLU
+                         │
+                         ▼
+                  ┌──────────────┐
+                  │ Linear Layer │
+                  │   32 units   │
+                  └──────┬───────┘
+                         │
+                        ReLU
+                         │
+                         ▼
+                  ┌──────────────┐
+                  │ Linear Layer │
+                  │   16 units   │
+                  └──────┬───────┘
+                         │
+                        ReLU
+                         │
+                         ▼
+                  ┌──────────────┐
+                  │ Output Layer │
+                  └──────┬───────┘
+                         │
+                         ▼
+                  Attack Prediction
 ```
 
-The model predicts traffic classes such as:
+### Model Structure
 
 ```text
-Normal
-DoS
-PortScan
-BruteForce
-Botnet
-WebAttack
+64 → 32 → 16 → Output
 ```
 
 ---
 
-# 🔄 Federated Learning Process
+# 🦠 Attack Classes
 
-FedShield simulates **5 independent organizations**.
-
-Each organization:
-
-1. Keeps its own traffic data locally.
-2. Receives the current global model.
-3. Trains the model locally.
-4. Sends model parameters/updates to the federation.
-5. Does **not** send its raw network traffic.
-6. Receives the new global model.
-
-### Example
+FedShield supports the following traffic classes:
 
 ```text
-Round 1
-
-Client 1 ──┐
-Client 2 ──┤
-Client 3 ──┼──► FedAvg ──► Global Model
-Client 4 ──┤
-Client 5 ──┘
-
-             ↓
-
-Round 2
-
-Client 1 ◄── Global Model
-Client 2 ◄── Global Model
-Client 3 ◄── Global Model
-Client 4 ◄── Global Model
-Client 5 ◄── Global Model
-
-             ↓
-
-        Local Training
-
-             ↓
-
-       Updated Weights
-
-             ↓
-
-            FedAvg
+                 Network Traffic
+                       │
+          ┌────────────┴────────────┐
+          │                         │
+       Normal                    Attacks
+                                    │
+          ┌─────────┬─────────┬─────┼─────────┐
+          │         │         │     │         │
+         DoS    PortScan  BruteForce Botnet WebAttack
 ```
 
-The prototype runs:
+### Classes
 
-* **5 clients**
-* **8 federated rounds**
-* **2 local epochs per round**
+* 🟢 **Normal**
+* 🔴 **DoS**
+* 🟠 **PortScan**
+* 🟡 **BruteForce**
+* 🟣 **Botnet**
+* 🔵 **WebAttack**
 
 ---
 
 # 🏢 Simulated Organizations
 
-```text
-             FEDSHIELD FEDERATION
+FedShield simulates **5 independent organizations**.
 
-       ┌───────────────┐
-       │ Organization 1│
-       │ Local Traffic │
-       └───────┬───────┘
-               │
-               │
-┌──────────────▼──────────────┐
-│                             │
-│       FEDAVG SERVER         │
-│                             │
-│     Global IDS Model        │
-│                             │
-└──────────────┬──────────────┘
-               │
-       ┌───────┼───────┐
-       │       │       │
-       ▼       ▼       ▼
-     Org 2   Org 3   Org 4
-                       │
-                       ▼
-                     Org 5
+```text
+              🛡️ FEDSHIELD FEDERATION
+
+     🏢 Organization 1
+             │
+             │
+     🏢 Organization 2
+             │
+             │
+     🏢 Organization 3 ──────► 🌐 FedAvg Server
+             │                       │
+     🏢 Organization 4               │
+             │                       ▼
+     🏢 Organization 5          Global Model
 ```
 
-The dataset is intentionally **non-IID** so that organizations do not all have identical attack distributions.
+Each organization has its own local dataset.
+
+The data is intentionally **non-IID**, meaning that every organization can have a different distribution of attacks.
+
+---
+
+# 🔄 Federated Learning Configuration
+
+| Parameter     |   Value |
+| ------------- | ------: |
+| Organizations |       5 |
+| FL Rounds     |       8 |
+| Local Epochs  |       2 |
+| Aggregation   |  FedAvg |
+| Framework     |  Flower |
+| Model         | PyTorch |
+
+### Example FL Round
+
+```text
+                    ROUND 1
+
+       ┌───────────┐
+       │ Client 1  │──────┐
+       └───────────┘      │
+                          │
+       ┌───────────┐      │
+       │ Client 2  │──────┤
+       └───────────┘      │
+                          │
+       ┌───────────┐      ├──────► FedAvg
+       │ Client 3  │──────┤
+       └───────────┘      │
+                          │
+       ┌───────────┐      │
+       │ Client 4  │──────┤
+       └───────────┘      │
+                          │
+       ┌───────────┐      │
+       │ Client 5  │──────┘
+       └───────────┘
+                          │
+                          ▼
+                    Global Model
+```
 
 ---
 
 # 📊 Model Comparison
 
-FedShield evaluates three approaches:
+FedShield compares three training approaches.
 
 ```text
-                  ┌─────────────────┐
-                  │   IDS Training  │
-                  └────────┬────────┘
-                           │
-          ┌────────────────┼────────────────┐
-          │                │                │
-          ▼                ▼                ▼
-     Local Only       Centralized       Federated
-          │                │                │
-     Each client       All data       Local data +
-     trains alone      pooled          FedAvg
-          │                │                │
-          └────────────────┼────────────────┘
-                           ▼
-                   Performance Metrics
+                         IDS Training
+                              │
+             ┌────────────────┼────────────────┐
+             │                │                │
+             ▼                ▼                ▼
+       Local Only        Centralized       Federated
+             │                │                │
+             ▼                ▼                ▼
+      Each organization    All data       Local data
+      trains separately    pooled         + FedAvg
+             │                │                │
+             └────────────────┼────────────────┘
+                              │
+                              ▼
+                     Performance Metrics
 ```
 
-### Metrics
+### Models
 
-The project evaluates:
+#### 1️⃣ Local Only
+
+Each organization trains independently using only its own data.
+
+#### 2️⃣ Centralized
+
+All organization data is pooled together and used to train a single model.
+
+#### 3️⃣ Federated
+
+Organizations train locally and collaborate using FedAvg without sharing raw data.
+
+---
+
+# 📈 Evaluation Metrics
+
+FedShield calculates:
 
 * Accuracy
 * Precision
@@ -266,7 +371,7 @@ The project evaluates:
 * False Negative Rate (FNR)
 * Confusion Matrix
 
-Results are generated into:
+Results are saved in:
 
 ```text
 backend/results/
@@ -278,44 +383,46 @@ backend/results/
 
 ---
 
-# 🧪 Interactive Prediction
+# 🧪 Live Prediction Tester
 
-The React dashboard includes a **Live Prediction Tester**.
-
-You can select example network traffic:
+The React dashboard includes an interactive traffic prediction panel.
 
 ```text
-┌─────────────────────────────────┐
-│       LIVE PREDICTION TESTER    │
-├─────────────────────────────────┤
-│                                 │
-│  Traffic Type:                  │
-│                                 │
-│  [ Normal       ▼ ]             │
-│                                 │
-│  ┌───────────────────────────┐  │
-│  │      PREDICT TRAFFIC      │  │
-│  └───────────────────────────┘  │
-│                                 │
-│  Prediction: NORMAL             │
-│  Confidence: 94.2%              │
-│  Severity: LOW                  │
-│                                 │
-└─────────────────────────────────┘
+┌─────────────────────────────────────┐
+│       🧪 LIVE PREDICTION TESTER     │
+├─────────────────────────────────────┤
+│                                     │
+│ Traffic Type:                       │
+│                                     │
+│ [ Normal              ▼ ]           │
+│                                     │
+│ ┌─────────────────────────────────┐ │
+│ │       🔍 PREDICT TRAFFIC        │ │
+│ └─────────────────────────────────┘ │
+│                                     │
+│ Prediction: NORMAL                  │
+│ Confidence: 94.2%                   │
+│ Severity: LOW                       │
+│                                     │
+└─────────────────────────────────────┘
 ```
 
-Available presets include:
+### Available Presets
 
-* 🟢 Normal
-* 🔴 DoS
-* 🟠 Port Scan
-* 🟡 Brute Force
+```text
+🟢 Normal
+🔴 DoS
+🟠 Port Scan
+🟡 Brute Force
+```
+
+The dashboard sends the selected traffic features to the FastAPI backend and receives the prediction from the federated global model.
 
 ---
 
-# 🌐 API
+# 🌐 FastAPI Backend
 
-The backend is built using **FastAPI**.
+The backend is implemented using **FastAPI**.
 
 ## Health Check
 
@@ -323,7 +430,7 @@ The backend is built using **FastAPI**.
 GET /api/health
 ```
 
-Example:
+Run:
 
 ```bash
 curl http://127.0.0.1:8000/api/health
@@ -331,19 +438,19 @@ curl http://127.0.0.1:8000/api/health
 
 ---
 
-## Get Model Results
+## Model Results
 
 ```http
 GET /api/results/summary
 ```
 
-Example:
+Run:
 
 ```bash
 curl http://127.0.0.1:8000/api/results/summary
 ```
 
-Returns metric blocks for:
+The response contains:
 
 ```text
 local_only
@@ -351,17 +458,17 @@ centralized
 federated
 ```
 
+metric blocks.
+
 ---
 
-## Predict a CSV
+# 📁 Batch CSV Prediction
+
+FedShield supports batch prediction through:
 
 ```http
 POST /api/predict/csv
 ```
-
-The CSV should contain the same feature columns used by the model.
-
-`Label` and `client_id` are not required for prediction.
 
 Example:
 
@@ -370,6 +477,10 @@ curl -X POST \
   http://127.0.0.1:8000/api/predict/csv \
   -F "file=@traffic.csv"
 ```
+
+The CSV should contain the same feature columns used by the model.
+
+`Label` and `client_id` are not required for prediction.
 
 ---
 
@@ -429,37 +540,22 @@ fedshield/
 
 ---
 
-# ⚙️ Technology Stack
+# 🛠️ Technology Stack
 
-```text
-┌─────────────────────────────────────┐
-│             FEDSHIELD               │
-├─────────────────────────────────────┤
-│                                     │
-│  Frontend                           │
-│  ├── React                          │
-│  └── Vite                           │
-│                                     │
-│  Backend                            │
-│  ├── Python                         │
-│  └── FastAPI                        │
-│                                     │
-│  Machine Learning                   │
-│  ├── PyTorch                        │
-│  └── Scikit-learn / preprocessing   │
-│                                     │
-│  Federated Learning                 │
-│  └── Flower                         │
-│                                     │
-│  Data                               │
-│  └── CIC-IDS2017-compatible schema  │
-│                                     │
-└─────────────────────────────────────┘
-```
+| Layer                 | Technology                            |
+| --------------------- | ------------------------------------- |
+| 🎨 Frontend           | React                                 |
+| ⚡ Build Tool          | Vite                                  |
+| 🌐 Backend            | FastAPI                               |
+| 🐍 Language           | Python                                |
+| 🧠 ML Framework       | PyTorch                               |
+| 🤝 Federated Learning | Flower                                |
+| 📊 Visualization      | React Components                      |
+| 📁 Dataset            | Synthetic CIC-IDS2017-compatible data |
 
 ---
 
-# 📦 Requirements
+# ⚙️ Requirements
 
 Before starting, install:
 
@@ -467,7 +563,7 @@ Before starting, install:
 * **Node.js 18+**
 * **npm**
 
-Python dependencies are pinned in:
+Python dependencies are available in:
 
 ```text
 backend/requirements.txt
@@ -490,7 +586,7 @@ pip install -r requirements.txt
 <details>
 <summary><b>2️⃣ Generate Dataset</b></summary>
 
-The prototype includes a synthetic dataset generator.
+The synthetic dataset can be regenerated using:
 
 ```bash
 cd backend/data
@@ -555,20 +651,18 @@ python -m federated.run_federated
 
 This launches the Flower FedAvg simulation.
 
+```text
+Clients:       5
+Rounds:        8
+Local epochs:  2
+Aggregation:   FedAvg
+```
+
 Output:
 
 ```text
 results/federated.json
 models/federated_global_model.pt
-```
-
-Configuration:
-
-```text
-Clients:        5
-Rounds:         8
-Local epochs:   2
-Aggregation:    FedAvg
 ```
 
 </details>
@@ -600,7 +694,7 @@ npm install
 npm run dev
 ```
 
-Then open the URL printed by Vite.
+Vite will display the local development URL.
 
 Usually:
 
@@ -608,7 +702,7 @@ Usually:
 http://localhost:5173
 ```
 
-The dashboard connects to:
+The dashboard communicates with:
 
 ```text
 http://127.0.0.1:8000
@@ -616,54 +710,54 @@ http://127.0.0.1:8000
 
 ---
 
-# 📊 Dashboard
+# 📊 Interactive Dashboard
 
-The React dashboard provides an interactive view of the federation.
+The dashboard provides:
 
 ```text
-┌──────────────────────────────────────────────────┐
-│                 🛡️ FEDSHIELD                     │
-├──────────────────────────────────────────────────┤
-│                                                  │
-│  FEDERATION STATUS             CLIENTS           │
-│  ● ACTIVE                       5 / 5             │
-│                                                  │
-├──────────────────────────────────────────────────┤
-│                                                  │
-│              FEDERATION MAP                      │
-│                                                  │
-│       🏢 Org 1 ─────┐                            │
-│       🏢 Org 2 ─────┤                            │
-│       🏢 Org 3 ─────┼──► 🌐 FedAvg               │
-│       🏢 Org 4 ─────┤                            │
-│       🏢 Org 5 ─────┘                            │
-│                                                  │
-├──────────────────────────────────────────────────┤
-│                                                  │
-│       📈 FEDERATED LEARNING ROUNDS               │
-│                                                  │
-│       Accuracy / Loss / F1 over rounds           │
-│                                                  │
-├──────────────────────────────────────────────────┤
-│                                                  │
-│       📊 MODEL COMPARISON                        │
-│                                                  │
-│       Local │ Centralized │ Federated            │
-│                                                  │
-├──────────────────────────────────────────────────┤
-│                                                  │
-│       🧪 LIVE INTRUSION TESTER                   │
-│                                                  │
-│       Normal | DoS | PortScan | BruteForce       │
-│                                                  │
-└──────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────┐
+│                    🛡️ FEDSHIELD                     │
+├─────────────────────────────────────────────────────┤
+│                                                     │
+│  FEDERATION STATUS          CLIENTS                 │
+│  ● ACTIVE                    5 / 5                   │
+│                                                     │
+├─────────────────────────────────────────────────────┤
+│                                                     │
+│              🌐 FEDERATION MAP                      │
+│                                                     │
+│   🏢 Org 1 ────────┐                                │
+│   🏢 Org 2 ────────┤                                │
+│   🏢 Org 3 ────────┼──► 🌐 FedAvg                   │
+│   🏢 Org 4 ────────┤                                │
+│   🏢 Org 5 ────────┘                                │
+│                                                     │
+├─────────────────────────────────────────────────────┤
+│                                                     │
+│              📈 FL ROUND PERFORMANCE                │
+│                                                     │
+│        Accuracy / Loss / F1 over rounds             │
+│                                                     │
+├─────────────────────────────────────────────────────┤
+│                                                     │
+│              📊 MODEL COMPARISON                    │
+│                                                     │
+│       Local │ Centralized │ Federated               │
+│                                                     │
+├─────────────────────────────────────────────────────┤
+│                                                     │
+│              🧪 LIVE PREDICTION                     │
+│                                                     │
+│       Normal | DoS | PortScan | BruteForce          │
+│                                                     │
+└─────────────────────────────────────────────────────┘
 ```
 
 ---
 
-# ⚠️ Dataset Disclaimer
+# 📡 Dataset
 
-## Important
+## ⚠️ Important Dataset Disclaimer
 
 This prototype was developed in a **sandboxed environment without network access to Kaggle or the University of New Brunswick dataset servers**.
 
@@ -675,89 +769,100 @@ Instead, FedShield includes:
 backend/data/generate_dataset.py
 ```
 
-which generates a **synthetic flow-based dataset**.
-
-The synthetic dataset:
-
-* follows a practical subset of the CIC-IDS2017 flow feature schema
-* contains approximately 22 flow-level features
-* includes duration, packet counts, byte rates, packet rates, IAT statistics and flag counts
-* simulates multiple attack classes
-* introduces class overlap and noise
-* creates non-IID client distributions
-* distributes data across 5 simulated organizations
+which generates a synthetic flow-based dataset.
 
 ---
 
-# 📌 Attack Classes
+# 🧬 Synthetic Dataset Design
 
-```text
-                    Network Traffic
-                          │
-             ┌────────────┴────────────┐
-             │                         │
-          Normal                    Attacks
-                                       │
-              ┌────────────┬───────────┼───────────┐
-              │            │           │           │
-             DoS       PortScan    BruteForce   Botnet
-                                                   │
-                                               WebAttack
-```
+The generator uses a practical subset of approximately **22 flow-level features** inspired by the CIC-IDS2017 schema.
+
+The features include concepts such as:
+
+* Flow duration
+* Packet counts
+* Byte counts
+* Byte rates
+* Packet rates
+* Inter-arrival-time statistics
+* Flag counts
+* Other flow-level network statistics
+
+The generator also introduces:
+
+* Realistic class-conditional statistics
+* Noise
+* Class overlap
+* Different attack distributions
+* Non-IID client partitions
 
 ---
 
 # 📈 Are the Metrics Real?
 
-**Yes — within the synthetic dataset.**
+**Yes — for the synthetic dataset.**
 
 All reported:
 
-* Accuracy
-* Precision
-* Recall
-* F1
-* FPR
-* FNR
-* Confusion matrices
+```text
+Accuracy
+Precision
+Recall
+F1
+FPR
+FNR
+Confusion Matrix
+```
 
-are computed from actual model predictions.
+values are calculated from actual model predictions.
 
 They are **not manually fabricated**.
 
 However:
 
-> ⚠️ These metrics should **not** be interpreted as performance claims on real CIC-IDS2017 traffic.
+> ⚠️ These metrics are not performance claims for real CIC-IDS2017 traffic.
 
-They represent performance on the included synthetic dataset.
+They represent model performance on the synthetic dataset included with this prototype.
 
 ---
 
-# 🔄 Using the Real CIC-IDS2017 Dataset
+# 🔄 Replacing the Synthetic Dataset
 
-To replace the synthetic data with the real dataset:
+The prototype can be adapted to real CIC-IDS2017 data.
 
-### Step 1 — Download
+<details>
+<summary><b>Step 1 — Download CIC-IDS2017</b></summary>
 
 Download the **MachineLearningCSV** flow files from the University of New Brunswick CIC-IDS2017 dataset page.
 
-### Step 2 — Place the files
+</details>
+
+<details>
+<summary><b>Step 2 — Place CSV Files</b></summary>
+
+Place the downloaded files inside:
 
 ```text
 backend/data/raw/
 ```
 
-### Step 3 — Create a loader
+</details>
 
-Map the real dataset columns to the features expected by:
+<details>
+<summary><b>Step 3 — Create a Data Loader</b></summary>
+
+Create a loader that reads the real CSV files and maps the columns to the features expected by:
 
 ```text
 backend/data/generate_dataset.py
 ```
 
-or update the `FEATURES` list to match the real dataset.
+Alternatively, update the `FEATURES` list to match the real dataset columns.
 
-### Step 4 — Create client partitions
+</details>
+
+<details>
+<summary><b>Step 4 — Create Client Partitions</b></summary>
 
 Split the data into:
 
@@ -774,302 +879,320 @@ Possible partitioning strategies:
 ```text
 Source IP
     ↓
-Network / organization
+Organization
     ↓
 Client
-
-OR
-
-Day
-    ↓
-Traffic period
-    ↓
-Client
-
-OR
-
-Artificial non-IID partition
 ```
 
-### Step 5 — Retrain
-
-The remaining pipeline can stay unchanged:
+or:
 
 ```text
+Day
+    ↓
+Traffic Period
+    ↓
+Client
+```
+
+or:
+
+```text
+Artificial Non-IID Partition
+```
+
+</details>
+
+<details>
+<summary><b>Step 5 — Retrain</b></summary>
+
+The remaining pipeline can remain unchanged:
+
+```text
+Dataset
+   ↓
 Preprocessing
-      ↓
+   ↓
 PyTorch Model
-      ↓
+   ↓
 Local Training
-      ↓
+   ↓
 FedAvg
-      ↓
+   ↓
 Evaluation
-      ↓
+   ↓
 FastAPI
-      ↓
+   ↓
 React Dashboard
 ```
 
+</details>
+
 ---
 
-# 🔒 Privacy Model
+# 🔐 Privacy Model
 
-The most important privacy property of FedShield is:
+The main privacy principle of FedShield is:
 
 ```text
-              CLIENT
+                     CLIENT
 
-       ┌───────────────────┐
-       │ Raw Network Data  │
-       │                   │
-       │ IPs               │
-       │ Packets           │
-       │ Bytes             │
-       │ Flow Statistics   │
-       └─────────┬─────────┘
-                 │
-                 │ stays here
-                 ▼
-          Local Training
-                 │
-                 ▼
-          Model Parameters
-                 │
-                 │ shared
-                 ▼
-            FedAvg Server
+             ┌───────────────────┐
+             │ Raw Network Data  │
+             │                   │
+             │ IP Information    │
+             │ Packet Statistics │
+             │ Byte Statistics   │
+             │ Flow Statistics   │
+             └─────────┬─────────┘
+                       │
+                       │ STAYS LOCAL
+                       ▼
+                 Local Training
+                       │
+                       ▼
+                 Model Weights
+                       │
+                       │ SHARED
+                       ▼
+                  FedAvg Server
 ```
 
-### Raw data:
+### Raw network traffic
 
-❌ Not transmitted
+❌ **Not transmitted**
 
-### Model updates:
+### Model weight updates
 
-✅ Transmitted
+✅ **Transmitted**
 
-### Global model:
+### Global model
 
-✅ Distributed back to clients
+✅ **Returned to clients**
 
 ---
 
-# ⚠️ Current Limitations
+# ⚠️ What's Real vs. Simplified?
 
-This is an **MVP research prototype**, not a production security system.
+FedShield is designed as an MVP/research prototype.
 
-| Area                       | Current Implementation   |
-| -------------------------- | ------------------------ |
-| Dataset                    | Synthetic                |
-| Clients                    | Simulated on one machine |
-| Aggregation                | FedAvg                   |
-| Differential Privacy       | Not implemented          |
-| Secure Aggregation         | Not implemented          |
-| Malicious Client Detection | Not implemented          |
-| Robust Aggregation         | Not implemented          |
-| Real-Time Traffic          | Not implemented          |
-| Explainable AI             | Not implemented          |
-| Client Trust Scoring       | Not implemented          |
+## ✅ Real Components
+
+The following components are implemented:
+
+* Federated Averaging using Flower
+* PyTorch model
+* Local training loops
+* Non-IID data partitioning
+* Preprocessing pipeline
+* Evaluation metrics
+* FastAPI backend
+* React dashboard
+* Federated global model
+* Live prediction pipeline
+
+## ⚠️ Simplifications
+
+The following are simplified for the MVP:
+
+| Component                  | Current Implementation |
+| -------------------------- | ---------------------- |
+| Dataset                    | Synthetic              |
+| FL Clients                 | Simulated processes    |
+| Deployment                 | Single machine         |
+| Differential Privacy       | Not implemented        |
+| Secure Aggregation         | Not implemented        |
+| Malicious Client Detection | Not implemented        |
+| Robust Aggregation         | Not implemented        |
+| Real-Time Traffic          | Not implemented        |
+| Explainable AI             | Not implemented        |
+| Client Trust Scoring       | Not implemented        |
 
 ---
 
 # 🔮 Future Roadmap
 
 ```text
-                    FEDSHIELD 2.0
-                         │
-        ┌────────────────┼────────────────┐
-        │                │                │
-        ▼                ▼                ▼
- Differential       Secure            Robust
-   Privacy        Aggregation       Aggregation
-        │                │                │
-        └────────────────┼────────────────┘
-                         │
-                         ▼
-                 Malicious Client
-                    Detection
-                         │
-                         ▼
-                  Client Trust
-                    Scoring
-                         │
-                         ▼
-                  Explainable AI
-                         │
-                         ▼
-                Real-Time Detection
+                       FEDSHIELD 2.0
+                            │
+             ┌──────────────┼──────────────┐
+             │              │              │
+             ▼              ▼              ▼
+       Differential     Secure          Robust
+          Privacy     Aggregation     Aggregation
+             │              │              │
+             └──────────────┼──────────────┘
+                            │
+                            ▼
+                    Malicious Client
+                       Detection
+                            │
+                            ▼
+                      Client Trust
+                        Scoring
+                            │
+                            ▼
+                     Explainable AI
+                            │
+                            ▼
+                   Real-Time Detection
 ```
 
-Potential extensions:
+### Planned Features
 
 * 🔐 Differential Privacy
 * 🔒 Secure Aggregation
 * 🛡️ Malicious Client Detection
-* ⚖️ Robust FL Aggregation
+* ⚖️ Robust Aggregation
 * 🔎 Explainable AI
 * 📡 Real-Time Traffic Simulation
 * ⭐ Client Trust Scoring
 * 🌍 Deployment across real organizations
+* 🧠 Advanced IDS models
 
 ---
 
 # 🏆 Why Federated Learning for IDS?
 
-Traditional centralized IDS:
+A centralized IDS requires organizations to potentially share sensitive network data.
+
+FedShield avoids this requirement.
 
 ```text
-Organization 1 ──┐
-Organization 2 ──┤
-Organization 3 ──┼──► Central Server
-Organization 4 ──┤       │
-Organization 5 ──┘       ▼
-                    Centralized Dataset
+                 CENTRALIZED APPROACH
+
+ Organization ──► Raw Data ──► Central Server
+                                │
+                                ▼
+                         Train Global Model
 ```
 
-This creates privacy and data-sharing concerns.
-
-FedShield instead uses:
+FedShield:
 
 ```text
-Organization 1 ──► Local Training ──┐
-Organization 2 ──► Local Training ──┤
-Organization 3 ──► Local Training ──┼──► FedAvg
-Organization 4 ──► Local Training ──┤
-Organization 5 ──► Local Training ──┘
+                 FEDERATED APPROACH
+
+ Organization ──► Local Data
+                       │
+                       ▼
+                 Local Training
+                       │
+                       ▼
+                 Model Updates
+                       │
+                       ▼
+                    FedAvg
+                       │
+                       ▼
+                 Global Model
+                       │
+                       ▼
+                 Back to Clients
 ```
 
-### The result
+### Key Advantage
 
-> **Collaborative intelligence without centralized raw network traffic.**
+> **Organizations can collaboratively improve intrusion detection while keeping their raw network traffic local.**
 
 ---
 
 # 🧪 Reproducibility
 
-Running:
+Running the dataset generator and training scripts regenerates the complete pipeline.
 
 ```bash
 python generate_dataset.py
+
+python train_local.py
+
+python train_centralized.py
+
+python -m federated.run_federated
 ```
 
-followed by the training scripts regenerates the dataset and models.
+Training is stochastic because model initialization and data-loader shuffling are not fixed with deterministic seeds.
 
-Training is intentionally stochastic because model initialization and data-loader shuffling do not use fixed seeds.
-
-Therefore:
+Therefore, small differences between runs are expected.
 
 ```text
-Run 1 → F1 = X
-Run 2 → F1 = Y
-Run 3 → F1 = Z
+Run 1 → Metric A
+Run 2 → Metric B
+Run 3 → Metric C
 ```
 
-Small variations are expected.
-
-For a research-grade experiment, deterministic seeds can be introduced later.
+This is normal for machine-learning training.
 
 ---
 
-# 👨‍💻 Demo Flow
+# 🎬 Recommended Demo Flow
 
-For a project demonstration, use this sequence:
+For a hackathon/judge demonstration:
 
 ```text
-1. Open React Dashboard
-          ↓
-2. Show 5 Organizations
-          ↓
-3. Start / demonstrate Federation
-          ↓
-4. Show FedAvg rounds
-          ↓
-5. Show model metrics
-          ↓
-6. Compare Local vs Centralized vs Federated
-          ↓
-7. Open Live Prediction Tester
-          ↓
-8. Send DoS / PortScan sample
-          ↓
-9. Show predicted attack + confidence
-          ↓
-10. Explain that raw data remained local
+       START
+         │
+         ▼
+   Open Dashboard
+         │
+         ▼
+ Show 5 Organizations
+         │
+         ▼
+ Show Federation Map
+         │
+         ▼
+ Show FedAvg Rounds
+         │
+         ▼
+ Show Model Metrics
+         │
+         ▼
+ Compare 3 Models
+         │
+         ▼
+ Open Live Prediction
+         │
+         ▼
+ Select DoS / PortScan
+         │
+         ▼
+ Show Prediction
+         │
+         ▼
+ Explain Privacy
+         │
+         ▼
+        END
 ```
+
+### Suggested Explanation to Judges
+
+> **"Each organization trains the IDS model using its own network traffic. Instead of sending the raw traffic to a central server, only the model updates are shared. Flower's FedAvg aggregates these updates into a global model, which is then sent back to the organizations. This allows collaborative threat intelligence while preserving data locality."**
 
 ---
 
 # 💡 One-Line Project Explanation
 
-> **FedShield is a privacy-preserving federated learning IDS that enables multiple organizations to collaboratively detect network attacks without sharing their raw network traffic.**
+> 🛡️ **FedShield is a privacy-preserving federated learning IDS that enables multiple organizations to collaboratively detect network attacks without sharing their raw network traffic.**
 
 ---
 
-# 🛠️ Built With
+# 👥 Team
 
-**Frontend**
+### Team FedShield
 
-React • Vite
-
-**Backend**
-
-Python • FastAPI
-
-**Machine Learning**
-
-PyTorch
-
-**Federated Learning**
-
-Flower • FedAvg
-
-**Dataset**
-
-Synthetic CIC-IDS2017-compatible flow data
+| 👤 Member             | Role        |
+| --------------------- | ----------- |
+| **Ajitesh D**         | Team Member |
+| **Kaushik Raaghav B** | Team Member |
+| **Adhwaith SS**       | Team Member |
+| **Sumyugtha M**       | Team Member |
+| **Dharshini S**       | Team Member |
+| **Prateeka R**        | Team Member |
 
 ---
 
-# 📜 Project Status
+# 🛡️ FedShield
 
-```text
-████████████████████████░░  MVP
+### **Private Data. Collaborative Intelligence. Smarter Intrusion Detection.**
 
-✅ Federated Learning
-✅ FedAvg
-✅ PyTorch IDS
-✅ Non-IID Data
-✅ Local Training
-✅ Centralized Baseline
-✅ Federated Baseline
-✅ Evaluation Metrics
-✅ FastAPI
-✅ React Dashboard
-✅ Live Prediction
-⬜ Differential Privacy
-⬜ Secure Aggregation
-⬜ Real CIC-IDS2017
-⬜ Real-Time Traffic
-⬜ Explainable AI
-```
-
----
-
-## 🛡️ FedShield
-
-**Private data. Collaborative intelligence. Smarter intrusion detection.**
-## 👥 Team FedShield
-
-| 👤 Team Member |
-|---|
-| **Ajitesh D** |
-| **Kaushik Raaghav B** |
-| **Adhwaith SS** |
-| **Sumyugtha M** |
-| **Dharshini S** |
-| **Prateeka R** |
-
-### 🤝 Team Mission
-
-> Building a privacy-preserving intrusion detection system where organizations
-> can collaboratively learn from network threats without sharing their raw data.
+> **Train together. Share knowledge, not data.**
