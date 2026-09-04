@@ -10,14 +10,14 @@
 
 ## 👥 Team FedShield
 
-| # | Team Member           |
-| - | --------------------- |
-| 1 | **Ajitesh D**         |
-| 2 | **Kaushik Raaghav B** |
-| 3 | **Adhwaith SS**       |
-| 4 | **Sumyugtha M**       |
-| 5 | **Dharshini S**       |
-| 6 | **Prateeka R**        |
+| # | Team Member           | Role            |
+| - | --------------------- | --------------- |
+| 1 | **Ajitesh D**         | ⭐ **Team Lead** |
+| 2 | **Kaushik Raaghav B** | Team Member     |
+| 3 | **Adhwaith SS**       | Team Member     |
+| 4 | **Sumyugtha M**       | Team Member     |
+| 5 | **Dharshini S**       | Team Member     |
+| 6 | **Prateeka R**        | Team Member     |
 
 ### 🤝 Team Mission
 
@@ -31,9 +31,9 @@ Traditional intrusion detection systems often require organizations to send netw
 
 FedShield takes a different approach.
 
-```text
-Traditional IDS
+### Traditional IDS
 
+```text
 Organization 1 ──┐
 Organization 2 ──┤
 Organization 3 ──┼──► Central Server
@@ -42,11 +42,9 @@ Organization 5 ──┘       ▼
                      Raw Dataset
 ```
 
-With FedShield:
+### FedShield
 
 ```text
-FedShield
-
 Organization 1 ──► Local Training ──┐
 Organization 2 ──► Local Training ──┤
 Organization 3 ──► Local Training ──┼──► FedAvg
@@ -59,7 +57,7 @@ Organization 5 ──► Local Training ──┘
 
 > 🔐 **Raw network traffic never leaves the organization.**
 
-Only model updates are exchanged.
+Only model weight updates are exchanged.
 
 ---
 
@@ -99,7 +97,7 @@ Only model updates are exchanged.
                               │
                               ▼
                        ┌─────────────┐
-                       │  FedAvg     │
+                       │    FedAvg   │
                        │ Aggregation │
                        └──────┬──────┘
                               │
@@ -129,7 +127,6 @@ Local PyTorch Model
        │
        ▼
 Local Training
-       │
        │
        │ Only model updates
        ▼
@@ -275,7 +272,7 @@ FedShield simulates **5 independent organizations**.
 
 Each organization has its own local dataset.
 
-The data is intentionally **non-IID**, meaning that every organization can have a different distribution of attacks.
+The data is intentionally **non-IID**, meaning every organization can have a different distribution of attacks.
 
 ---
 
@@ -343,17 +340,15 @@ FedShield compares three training approaches.
                      Performance Metrics
 ```
 
-### Models
-
-#### 1️⃣ Local Only
+### 1️⃣ Local Only
 
 Each organization trains independently using only its own data.
 
-#### 2️⃣ Centralized
+### 2️⃣ Centralized
 
 All organization data is pooled together and used to train a single model.
 
-#### 3️⃣ Federated
+### 3️⃣ Federated
 
 Organizations train locally and collaborate using FedAvg without sharing raw data.
 
@@ -973,7 +968,7 @@ The main privacy principle of FedShield is:
 
 # ⚠️ What's Real vs. Simplified?
 
-FedShield is designed as an MVP/research prototype.
+FedShield is an MVP/research prototype.
 
 ## ✅ Real Components
 
@@ -991,8 +986,6 @@ The following components are implemented:
 * Live prediction pipeline
 
 ## ⚠️ Simplifications
-
-The following are simplified for the MVP:
 
 | Component                  | Current Implementation |
 | -------------------------- | ---------------------- |
@@ -1057,21 +1050,19 @@ A centralized IDS requires organizations to potentially share sensitive network 
 
 FedShield avoids this requirement.
 
-```text
-                 CENTRALIZED APPROACH
+### Centralized Approach
 
- Organization ──► Raw Data ──► Central Server
+```text
+Organization ──► Raw Data ──► Central Server
                                 │
                                 ▼
                          Train Global Model
 ```
 
-FedShield:
+### Federated Approach
 
 ```text
-                 FEDERATED APPROACH
-
- Organization ──► Local Data
+Organization ──► Local Data
                        │
                        ▼
                  Local Training
@@ -1178,16 +1169,16 @@ For a hackathon/judge demonstration:
 
 # 👥 Team
 
-### Team FedShield
+## Team FedShield
 
-| 👤 Member             | Role        |
-| --------------------- | ----------- |
-| **Ajitesh D**         | Team Member |
-| **Kaushik Raaghav B** | Team Member |
-| **Adhwaith SS**       | Team Member |
-| **Sumyugtha M**       | Team Member |
-| **Dharshini S**       | Team Member |
-| **Prateeka R**        | Team Member |
+| # | 👤 Member             | Role            |
+| - | --------------------- | --------------- |
+| 1 | **Ajitesh D**         | ⭐ **Team Lead** |
+| 2 | **Kaushik Raaghav B** | Team Member     |
+| 3 | **Adhwaith SS**       | Team Member     |
+| 4 | **Sumyugtha M**       | Team Member     |
+| 5 | **Dharshini S**       | Team Member     |
+| 6 | **Prateeka R**        | Team Member     |
 
 ---
 
@@ -1196,3 +1187,7 @@ For a hackathon/judge demonstration:
 ### **Private Data. Collaborative Intelligence. Smarter Intrusion Detection.**
 
 > **Train together. Share knowledge, not data.**
+
+### 👑 Team Lead
+
+**Ajitesh D**
